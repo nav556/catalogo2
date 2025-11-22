@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Catálogo de Streaming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-brand">
+                <h1>StreamFlix</h1>
+                <p class="header-subtitle">+ de 3.500 clientes satisfeitos</p>
+            </div>
+            <button class="cart-btn" id="cartBtn">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Products Section -->
+        <section class="products" id="productsSection">
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div class="modal" id="cartModal">
+            <div class="modal-content">
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+                <h2>Seu Carrinho</h2>
+                
+                <div class="cart-items" id="cartItems"></div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+
+                <div class="secure-text-container">
+                    <div class="secure-text">🔐 Compra 100% Segura</div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div class="recommendations-section">
+                    <h3>Talvez Você Goste 👇</h3>
+                    <div class="recommendations-grid" id="recommendationsGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIX Modal -->
+        <div class="modal" id="pixModal">
+            <div class="modal-content pix-content">
+                <button class="close-btn" id="closePixBtn">&times;</button>
+                <h2>Escaneie o QR Code para Pagar</h2>
+                
+                <div class="pix-container">
+                    <div class="pix-qrcode" id="pixQrcode"></div>
+                    <div class="pix-info">
+                        <p><strong>Valor:</strong> <span id="pixAmount">R$ 0,00</span></p>
+                        <p class="pix-copy-label">Ou copie o código PIX:</p>
+                        <div class="pix-copy-container">
+                            <input type="text" id="pixCode" class="pix-input" readonly>
+                            <button class="pix-copy-btn" id="copyPixBtn">Copiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="checkout-btn" id="pixConfirmBtn">Já Paguei</button>
+            </div>
+        </div>
+
+        <!-- PIX Payment Page -->
+        <div class="modal" id="pixPaymentPage">
+            <div class="modal-content pix-payment-content">
+                <h2>Finalize seu Pagamento</h2>
+                
+                <div class="pix-payment-container">
+                    <div class="pix-qrcode-large" id="pixQrcodeLarge"></div>
+                    
+                    <div class="pix-info-section">
+                        <div class="pix-amount-display">
+                            <p class="pix-label">Valor a Pagar</p>
+                            <p class="pix-amount" id="pixAmountLarge">R$ 0,00</p>
+                        </div>
+
+                        <div class="pix-code-section">
+                            <p class="pix-label">Código PIX (Copia e Cola)</p>
+                            <input type="text" id="pixCodeLarge" class="pix-input-large" readonly>
+                            <button class="pix-copy-btn-large" id="copyPixBtnLarge">Copiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pix-status" id="pixStatus">
+                    <p>Aguardando confirmação do pagamento...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You Page -->
+        <div class="modal" id="thankYouPage">
+            <div class="modal-content thank-you-content">
+                <div class="thank-you-icon">✓</div>
+                <h2>Pagamento Confirmado!</h2>
+                <p>Obrigado por sua compra!</p>
+                <p class="thank-you-message">Você receberá os dados de acesso em seu email: <strong>navmk12@gmail.com</strong></p>
+                <button class="checkout-btn" id="backToShopBtn">Voltar à Loja</button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content success-content">
+                <div class="success-icon">✓</div>
+                <h2>Compra Realizada com Sucesso!</h2>
+                <p>Obrigado por sua compra. Você receberá os dados de acesso em seu email.</p>
+                <button class="checkout-btn" id="newPurchaseBtn">Voltar à Loja</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ensure QRCode library loads before script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
